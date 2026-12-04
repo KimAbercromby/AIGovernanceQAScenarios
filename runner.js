@@ -98,8 +98,8 @@
     if (e.planUcBlank || e.planJBlank || e.columnM) {
       const csv = L.buildGatePlanCsv(profile, route, results).replace(/^﻿/, "").trim().split("\r\n").map((l) => l.slice(1, -1).split('","'));
       const rows = csv.slice(1);
-      if (e.planUcBlank) add("Gate plan UC-ID column", "blank (steward adds it)", rows.every((r) => r[10] === "") ? "blank" : "filled", rows.every((r) => r[10] === ""));
-      if (e.planJBlank) add("N/A rationale column J", "left for the steward", rows.every((r) => r[9] === "") ? "blank" : "pre-filled", rows.every((r) => r[9] === ""));
+      if (e.planUcBlank) add("Gate plan UC-ID column", "blank (AI Governance Lead adds it)", rows.every((r) => r[10] === "") ? "blank" : "filled", rows.every((r) => r[10] === ""));
+      if (e.planJBlank) add("N/A rationale column J", "left for the AI Governance Lead", rows.every((r) => r[9] === "") ? "blank" : "pre-filled", rows.every((r) => r[9] === ""));
       if (e.columnM) add("Column M header", "warns: paste A to L only", csv[0][12], /paste columns A to L only/.test(csv[0][12]));
     }
     return { pass: checks.length > 0 && checks.every((c) => c.pass), checks, summary: { tier: results.effectiveTierName, route: routeName, gates, priority: results.priority.label } };

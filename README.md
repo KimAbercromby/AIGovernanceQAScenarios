@@ -12,7 +12,7 @@ Proposed design draft, not approved Council policy. All records are fictional.
 2. **Three kinds of test.**
    - *Engine* scenarios run against the real triage engine (`engine/triage-logic.js`, the same file the triage tool uses), in the browser and in Node.
    - *Workbook* scenarios check the Gate Log's row-check formulas. `scripts/check-gate-log.py` writes sample rows into a copy of the workbook, recalculates it with LibreOffice and reads each check back; the results are stored in `results/`.
-   - *Human control* scenarios cover rules a person applies (the governance steward, the DPO, the decision-maker). They list the steps and, where it exists, the evidence.
+   - *Human control* scenarios cover rules a person applies (the AI Governance Lead (or governance secretariat), the DPO, the decision-maker). They list the steps and, where it exists, the evidence.
 3. **Tests that bite.** `scripts/mutation-check.js` puts eighteen realistic bugs into an in-memory copy of the engine, including the Light-touch defect found in the Copilot simulation, and confirms at least one scenario fails for each.
 4. **Decisions surfaced.** Where the rules give an answer that may not be wanted, or leave a gap, the scenario carries a "Decision needed" note instead of being passed quietly.
 
