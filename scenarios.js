@@ -6,7 +6,7 @@
  *
  * kind: "engine"    run automatically against the triage engine
  *       "workbook"  Gate Log formula check, reproduced by scripts/check-gate-log.py
- *       "procedure" a human control (form, steward, decision-maker); steps listed
+ *       "procedure" a human control (form, AI Governance Lead, decision-maker); steps listed
  * gates: Gates 1 to 6 as R (Required) / N (Not applicable) / C (Conditional)
  */
 (function (root, factory) {
@@ -97,7 +97,7 @@
       why: "New money brings Gates 1 and 3 back." },
     { id: "A6", g: "A", kind: "engine", t: "New use of a system whose approval has lapsed",
       p: { systemApproval: "No — suspended, lapsed or review overdue" }, risk: "LOW", expect: { tier: "Low", route: "light", gates: "RCRNCR" }, ref: [R.g13, "AIG-INV-03 v1.9 (Is the system's approval current?)"],
-      why: "Gates 1 and 3 only fall away when the existing system's approval is confirmed current. The governance steward also checks the answer against the Register.",
+      why: "Gates 1 and 3 only fall away when the existing system's approval is confirmed current. The AI Governance Lead (or governance secretariat) also checks the answer against the Register.",
       decided: "3 October 2026: Intake and the triage tool ask whether the system's approval is current (Unsure counts as No)." },
     { id: "A6b", g: "A", kind: "engine", t: "Approval status not known (Unsure)",
       p: { systemApproval: "Unsure (counts as No)" }, risk: "LOW", expect: { gates: "RCRNCR" }, ref: [R.g13], why: "Unsure counts as No." },
@@ -111,7 +111,7 @@
       why: "A live, unapproved use is found-in-use even on an existing AIR-ID, so Gates 1 and 3 stay Required." },
     { id: "A9", g: "A", kind: "engine", t: "UC-ID not yet assigned when triage runs",
       p: { ucId: "", ucIdStatus: "Pending — no UC-ID entered" }, risk: "LOW", expect: { tier: "Low", route: "light", gates: "NCNNCR", planUcBlank: true }, ref: [R.g13, R.gl],
-      why: "Gate plan rows leave the UC-ID blank, so the Gate Log flags 'UC-ID required' until the steward adds it." },
+      why: "Gate plan rows leave the UC-ID blank, so the Gate Log flags 'UC-ID required' until the AI Governance Lead adds it." },
     { id: "A10", g: "A", kind: "engine", t: "AIR-ID typed wrongly ('AIR-' or a name)",
       p: { registerId: "AIR-" }, risk: "LOW", expect: { tier: "Low", route: "light", gates: "RCNNCR" }, ref: [R.g13],
       why: "An incomplete AIR-ID is treated as no AIR-ID, so the use is treated as a new system: Gate 1 applies, Gate 3 does not (no money)." },
@@ -244,10 +244,10 @@
     { id: "G9b", g: "G", kind: "workbook", t: "Re-authorise with 'screening considered' answered No", sheet: "Gate events", message: "Decision-maker has not confirmed the screening was considered (column X)", ref: ["AIG-DEC-04 v1.3 column X"] },
     { id: "G7", g: "G", kind: "workbook", t: "A complete, correct row", sheet: "All sheets", message: "Check against source", ref: [R.gl], why: "The control: valid rows must still pass." },
     { id: "G8", g: "G", kind: "engine", t: "Tool export warns not to paste over column M", p: {}, risk: "LOW", expect: { columnM: true, planJBlank: true }, ref: [R.gl],
-      why: "Column M is the workbook row check; column J is left for the steward.", decided: "3 October 2026: keep the warning and lock the row-check columns in the Gate Log with sheet protection, no password (AIG-DEC-04 v1.3)." },
+      why: "Column M is the workbook row check; column J is left for the AI Governance Lead.", decided: "3 October 2026: keep the warning and lock the row-check columns in the Gate Log with sheet protection, no password (AIG-DEC-04 v1.3)." },
     { id: "G8b", g: "G", kind: "procedure", t: "Row-check columns are locked in the workbook", status: "verified",
       steps: ["Open AIG-DEC-04 v1.3; try to type or paste into Gate plan M, Gate events N or Q, or Conditions J.", "Type into any input column on the same rows."],
-      expected: "Excel refuses the edit to a row-check column; input columns stay editable; filtering and sorting still work. The steward can unprotect the sheet (no password) for maintenance.",
+      expected: "Excel refuses the edit to a row-check column; input columns stay editable; filtering and sorting still work. The AI Governance Lead can unprotect the sheet (no password) for maintenance.",
       ref: ["AIG-DEC-04 v1.3 sheet protection"], evidence: "Workbook read back on 3 October 2026: sheets protected; row-check cells locked, every input cell (rows 4 to 553) unlocked" },
 
     // ---------------- H after ----------------
