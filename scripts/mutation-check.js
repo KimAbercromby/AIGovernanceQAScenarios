@@ -24,7 +24,7 @@ const MUTATIONS = [
   { id: "M8", name: "Found-in-use AI allowed onto Light-touch", from: "const newUse = situationOf(profile) === SITUATIONS.new && !isFoundInUse(profile);", to: "const newUse = true;" },
   { id: "M9", name: "Per-action review 'Unsure' treated as Yes (drops the Critical floor)", from: 'if (authority === ACTION_AUTHORITY.unsure) return "Unsure";', to: 'if (authority === ACTION_AUTHORITY.unsure) return "Yes";' },
   { id: "M10", name: "Impact 5 floor removed", from: 'const impactFloorTier = Number(impact) === 5 ? "Medium" : null;', to: "const impactFloorTier = null;" },
-  { id: "M11", name: "Public-facing no longer contradicts an all-No Fast Track", from: 'if (p.publicFacing === "Yes") out.push(', to: "if (false) out.push(" },
+  { id: "M11", name: "Public-facing no longer contradicts an all-No Fast Track", from: "if (yesOrUnsure(p.publicFacing)) out.push(", to: "if (false) out.push(" },
   { id: "M13", name: "Lapsed system approval not checked", from: "if (existing && systemApprovalOf(profile) !== SYSTEM_APPROVAL.yes) common.push(", to: "if (false) common.push(" },
   { id: "M14", name: "Contradiction warning removed", from: "if (newInvestmentOf(profile) === NEW_INVESTMENT.no && procurementRouteOf(profile) === PROCUREMENT.new) {", to: "if (false) {" },
   { id: "M15", name: "Fast-Track versus risk-tier mismatch not flagged", from: 'if (fastTrackOf(profile) === FAST_TRACK.allNo && tier && tier !== "Low") {', to: "if (false) {" },
