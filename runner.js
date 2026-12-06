@@ -100,7 +100,11 @@
       const rows = csv.slice(1);
       if (e.planUcBlank) add("Gate plan UC-ID column", "blank (AI Governance Lead adds it)", rows.every((r) => r[10] === "") ? "blank" : "filled", rows.every((r) => r[10] === ""));
       if (e.planJBlank) add("N/A rationale column J", "left for the AI Governance Lead", rows.every((r) => r[9] === "") ? "blank" : "pre-filled", rows.every((r) => r[9] === ""));
-      if (e.columnM) add("Column M header", "warns: paste A to L only", csv[0][12], /paste columns A to L only/.test(csv[0][12]));
+      if (e.columnM) {
+        add("Column M header", "Row check (as in the workbook)", csv[0][12], csv[0][12] === "Row check");
+        const warn = csv[0].find((h) => /paste columns A to L only/.test(h)) || "(none)";
+        add("Guidance column", "warns: paste A to L only", warn, csv[0].indexOf(warn) > 13 && csv[0][13] === "" && rows.every((r) => r[12] === ""));
+      }
     }
     return { pass: checks.length > 0 && checks.every((c) => c.pass), checks, summary: { tier: results.effectiveTierName, route: routeName, gates, priority: results.priority.label } };
   }
